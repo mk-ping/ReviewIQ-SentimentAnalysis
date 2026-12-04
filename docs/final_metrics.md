@@ -17,53 +17,53 @@ Each model alone, the ensemble, and the ensemble with one model removed. Interva
 
 | System | Macro F1 | 95% range | Accuracy |
 |---|---|---|---|
-| tfidf | 0.681 | 0.626 to 0.733 | 0.713 |
-| roberta | 0.594 | 0.540 to 0.643 | 0.703 |
-| nlptown | 0.687 | 0.624 to 0.744 | 0.747 |
-| ensemble (all) | 0.700 | 0.641 to 0.753 | 0.770 |
-| ensemble without tfidf | 0.684 | 0.624 to 0.743 | 0.760 |
-| ensemble without roberta | 0.718 | 0.652 to 0.768 | 0.767 |
-| ensemble without nlptown | 0.668 | 0.614 to 0.719 | 0.750 |
+| tfidf | 0.675 | 0.640 to 0.707 | 0.717 |
+| roberta | 0.593 | 0.558 to 0.624 | 0.702 |
+| nlptown | 0.737 | 0.698 to 0.769 | 0.790 |
+| ensemble (all) | 0.720 | 0.679 to 0.755 | 0.783 |
+| ensemble without tfidf | 0.689 | 0.648 to 0.722 | 0.768 |
+| ensemble without roberta | 0.740 | 0.702 to 0.775 | 0.788 |
+| ensemble without nlptown | 0.659 | 0.613 to 0.694 | 0.747 |
 
-Ensemble minus best single model (nlptown): +0.012, no clear difference.
+Ensemble minus best single model (nlptown): -0.016, no clear difference.
 
 **Route group english, unseen categories (stars)**
 
 | System | Macro F1 | 95% range | Accuracy |
 |---|---|---|---|
-| tfidf | 0.699 | 0.645 to 0.747 | 0.717 |
-| roberta | 0.597 | 0.542 to 0.648 | 0.657 |
-| nlptown | 0.699 | 0.642 to 0.747 | 0.750 |
-| ensemble (all) | 0.697 | 0.646 to 0.748 | 0.743 |
-| ensemble without tfidf | 0.676 | 0.623 to 0.728 | 0.730 |
-| ensemble without roberta | 0.695 | 0.634 to 0.740 | 0.740 |
-| ensemble without nlptown | 0.669 | 0.616 to 0.714 | 0.713 |
+| tfidf | 0.644 | 0.608 to 0.677 | 0.682 |
+| roberta | 0.595 | 0.554 to 0.633 | 0.675 |
+| nlptown | 0.703 | 0.665 to 0.742 | 0.762 |
+| ensemble (all) | 0.700 | 0.662 to 0.741 | 0.757 |
+| ensemble without tfidf | 0.680 | 0.635 to 0.720 | 0.747 |
+| ensemble without roberta | 0.730 | 0.697 to 0.768 | 0.777 |
+| ensemble without nlptown | 0.636 | 0.598 to 0.672 | 0.703 |
 
-Ensemble minus best single model (nlptown): -0.002, no clear difference.
+Ensemble minus best single model (nlptown): -0.003, no clear difference.
 
 **Route group english, polarity (tweets, Hindi)**
 
 | System | Macro F1 | 95% range | Accuracy |
 |---|---|---|---|
-| tfidf | 0.672 | 0.616 to 0.719 | 0.683 |
-| roberta | 0.680 | 0.634 to 0.737 | 0.703 |
-| nlptown | 0.494 | 0.454 to 0.541 | 0.587 |
-| ensemble (all) | 0.703 | 0.651 to 0.765 | 0.740 |
-| ensemble without tfidf | 0.663 | 0.611 to 0.722 | 0.707 |
-| ensemble without roberta | 0.612 | 0.551 to 0.665 | 0.677 |
-| ensemble without nlptown | 0.736 | 0.680 to 0.788 | 0.757 |
+| tfidf | 0.648 | 0.606 to 0.687 | 0.665 |
+| roberta | 0.625 | 0.587 to 0.659 | 0.657 |
+| nlptown | 0.493 | 0.461 to 0.519 | 0.592 |
+| ensemble (all) | 0.669 | 0.626 to 0.714 | 0.720 |
+| ensemble without tfidf | 0.618 | 0.578 to 0.659 | 0.675 |
+| ensemble without roberta | 0.612 | 0.574 to 0.651 | 0.692 |
+| ensemble without nlptown | 0.715 | 0.672 to 0.749 | 0.740 |
 
-Ensemble minus best single model (roberta): +0.023, no clear difference.
+Ensemble minus best single model (tfidf): +0.022, no clear difference.
 
 **Route group multi, polarity (tweets, Hindi)**
 
 | System | Macro F1 | 95% range | Accuracy |
 |---|---|---|---|
-| tfidf | 0.550 | 0.495 to 0.604 | 0.560 |
-| xlmr | 0.149 | 0.107 to 0.187 | 0.150 |
-| ensemble (all) | 0.486 | 0.432 to 0.537 | 0.500 |
+| tfidf | 0.536 | 0.490 to 0.570 | 0.550 |
+| xlmr | 0.324 | 0.290 to 0.351 | 0.333 |
+| ensemble (all) | 0.514 | 0.474 to 0.547 | 0.545 |
 
-Ensemble minus best single model (tfidf): -0.064, worse.
+Ensemble minus best single model (tfidf): -0.022, no clear difference.
 
 ## 3. Learned combination (stacker) versus weighted average
 
@@ -71,138 +71,128 @@ The weighted average is what the pipeline used before. The stacker learns each m
 
 ### Route group: english
 
-Gate: applied. beats the weighted average in cross-validation. Validation reviews: 800. Cross-validated macro F1: stacker 0.728, weighted average 0.690.
+Gate: applied. beats the weighted average in cross-validation. Validation reviews: 1500. Cross-validated macro F1: stacker 0.715, weighted average 0.692.
 
-**seen categories (stars), n=300**
-
-| Metric | Weighted average | Stacker |
-|---|---|---|
-| Accuracy | 0.770 | 0.727 |
-| Balanced accuracy | 0.700 | 0.707 |
-| Macro precision | 0.708 | 0.710 |
-| Macro recall | 0.700 | 0.707 |
-| Macro F1 | 0.700 | 0.697 |
-| Weighted F1 | 0.759 | 0.743 |
-| MCC | 0.636 | 0.595 |
-| Cohen kappa | 0.633 | 0.586 |
-| Quadratic kappa | 0.802 | 0.792 |
-| ROC AUC (one vs rest) | 0.890 | 0.896 |
-| Log loss (lower is better) | 0.584 | 0.573 |
-| Brier score (lower is better) | 0.330 | 0.342 |
-| Opposite-polarity errors (lower is better) | 0.033 | 0.013 |
-| Expected calibration error (lower is better) | 0.0885 | 0.0569 |
-| Macro F1, 95% range | 0.645 to 0.754 | 0.638 to 0.749 |
-| Accuracy, 95% range | 0.723 to 0.817 | 0.670 to 0.783 |
-
-Significance: McNemar exact test p = 0.0660 (15 reviews only the stacker got right, 28 only the average). Paired bootstrap on macro F1: -0.003 (95% range -0.053 to +0.050), no clear difference.
-
-| Class | Precision | Recall | F1 | Support |
-|---|---|---|---|---|
-| neg | 0.857 | 0.672 | 0.753 | 125 |
-| neu | 0.389 | 0.603 | 0.473 | 58 |
-| pos | 0.884 | 0.846 | 0.865 | 117 |
-
-**unseen categories (stars), n=300**
+**seen categories (stars), n=600**
 
 | Metric | Weighted average | Stacker |
 |---|---|---|
-| Accuracy | 0.743 | 0.757 |
-| Balanced accuracy | 0.699 | 0.740 |
-| Macro precision | 0.710 | 0.746 |
-| Macro recall | 0.699 | 0.740 |
-| Macro F1 | 0.697 | 0.740 |
-| Weighted F1 | 0.730 | 0.764 |
-| MCC | 0.605 | 0.633 |
-| Cohen kappa | 0.600 | 0.631 |
-| Quadratic kappa | 0.769 | 0.807 |
-| ROC AUC (one vs rest) | 0.900 | 0.899 |
-| Log loss (lower is better) | 0.592 | 0.622 |
-| Brier score (lower is better) | 0.334 | 0.338 |
-| Opposite-polarity errors (lower is better) | 0.037 | 0.013 |
-| Expected calibration error (lower is better) | 0.0797 | 0.0319 |
-| Macro F1, 95% range | 0.646 to 0.746 | 0.691 to 0.783 |
-| Accuracy, 95% range | 0.693 to 0.793 | 0.713 to 0.797 |
+| Accuracy | 0.785 | 0.765 |
+| Balanced accuracy | 0.721 | 0.749 |
+| Macro precision | 0.737 | 0.745 |
+| Macro recall | 0.721 | 0.749 |
+| Macro F1 | 0.723 | 0.739 |
+| Weighted F1 | 0.773 | 0.774 |
+| MCC | 0.660 | 0.646 |
+| Cohen kappa | 0.657 | 0.641 |
+| Quadratic kappa | 0.811 | 0.790 |
+| ROC AUC (one vs rest) | 0.903 | 0.912 |
+| Log loss (lower is better) | 0.549 | 0.538 |
+| Brier score (lower is better) | 0.308 | 0.316 |
+| Opposite-polarity errors (lower is better) | 0.032 | 0.027 |
+| Expected calibration error (lower is better) | 0.0746 | 0.0140 |
+| Macro F1, 95% range | 0.683 to 0.760 | 0.699 to 0.776 |
+| Accuracy, 95% range | 0.752 to 0.817 | 0.732 to 0.798 |
 
-Significance: McNemar exact test p = 0.5966 (18 reviews only the stacker got right, 14 only the average). Paired bootstrap on macro F1: +0.043 (95% range -0.002 to +0.089), no clear difference.
+Significance: McNemar exact test p = 0.2408 (38 reviews only the stacker got right, 50 only the average). Paired bootstrap on macro F1: +0.016 (95% range -0.020 to +0.054), no clear difference.
 
 | Class | Precision | Recall | F1 | Support |
 |---|---|---|---|---|
-| neg | 0.805 | 0.798 | 0.802 | 119 |
-| neu | 0.517 | 0.625 | 0.566 | 72 |
-| pos | 0.916 | 0.798 | 0.853 | 109 |
+| neg | 0.863 | 0.714 | 0.781 | 220 |
+| neu | 0.491 | 0.689 | 0.573 | 122 |
+| pos | 0.883 | 0.845 | 0.863 | 258 |
 
-**polarity (tweets, Hindi), n=300**
+**unseen categories (stars), n=600**
 
 | Metric | Weighted average | Stacker |
 |---|---|---|
-| Accuracy | 0.737 | 0.740 |
-| Balanced accuracy | 0.696 | 0.741 |
-| Macro precision | 0.709 | 0.733 |
-| Macro recall | 0.696 | 0.741 |
-| Macro F1 | 0.698 | 0.730 |
-| Weighted F1 | 0.728 | 0.746 |
-| MCC | 0.591 | 0.611 |
-| Cohen kappa | 0.588 | 0.607 |
-| Quadratic kappa | 0.705 | 0.686 |
-| ROC AUC (one vs rest) | 0.887 | 0.894 |
-| Log loss (lower is better) | 0.661 | 0.639 |
-| Brier score (lower is better) | 0.375 | 0.362 |
-| Opposite-polarity errors (lower is better) | 0.070 | 0.067 |
-| Expected calibration error (lower is better) | 0.1164 | 0.0544 |
-| Macro F1, 95% range | 0.646 to 0.756 | 0.681 to 0.783 |
-| Accuracy, 95% range | 0.693 to 0.787 | 0.690 to 0.793 |
+| Accuracy | 0.757 | 0.722 |
+| Balanced accuracy | 0.698 | 0.715 |
+| Macro precision | 0.704 | 0.725 |
+| Macro recall | 0.698 | 0.715 |
+| Macro F1 | 0.700 | 0.702 |
+| Weighted F1 | 0.753 | 0.743 |
+| MCC | 0.618 | 0.597 |
+| Cohen kappa | 0.616 | 0.583 |
+| Quadratic kappa | 0.786 | 0.783 |
+| ROC AUC (one vs rest) | 0.880 | 0.886 |
+| Log loss (lower is better) | 0.598 | 0.631 |
+| Brier score (lower is better) | 0.341 | 0.371 |
+| Opposite-polarity errors (lower is better) | 0.035 | 0.013 |
+| Expected calibration error (lower is better) | 0.0478 | 0.0356 |
+| Macro F1, 95% range | 0.663 to 0.739 | 0.668 to 0.734 |
+| Accuracy, 95% range | 0.725 to 0.788 | 0.688 to 0.753 |
 
-Significance: McNemar exact test p = 1.0000 (27 reviews only the stacker got right, 26 only the average). Paired bootstrap on macro F1: +0.033 (95% range -0.023 to +0.082), no clear difference.
-
-| Class | Precision | Recall | F1 | Support |
-|---|---|---|---|---|
-| neg | 0.814 | 0.718 | 0.763 | 110 |
-| neu | 0.554 | 0.750 | 0.638 | 68 |
-| pos | 0.829 | 0.754 | 0.790 | 122 |
-
-## 4. Your own data
-
-| Item | Value |
-|---|---|
-| Reviews | 6,067 |
-| Products | 3548 |
-| Languages | 10 |
-| Aspect mentions | 2,967 |
-| Issues found | 34 |
-| Flagged as spam | 1 |
-
-### Final pipeline against your hand labels (n=31)
-
-| Metric | Value |
-|---|---|
-| Accuracy | 0.774 |
-| Accuracy, 95% range | 0.645 to 0.903 |
-| Balanced accuracy | 0.697 |
-| Macro F1 | 0.723 |
-| Macro F1, 95% range | 0.487 to 0.904 |
-| Weighted F1 | 0.764 |
-| MCC | 0.630 |
-| Cohen kappa | 0.621 |
-| Quadratic kappa | 0.654 |
-| Opposite-polarity errors | 0.129 |
+Significance: McNemar exact test p = 0.0295 (32 reviews only the stacker got right, 53 only the average). Paired bootstrap on macro F1: +0.002 (95% range -0.033 to +0.035), no clear difference.
 
 | Class | Precision | Recall | F1 | Support |
 |---|---|---|---|---|
-| neg | 0.714 | 0.833 | 0.769 | 12 |
-| neu | 1.000 | 0.400 | 0.571 | 5 |
-| pos | 0.800 | 0.857 | 0.828 | 14 |
+| neg | 0.831 | 0.705 | 0.763 | 244 |
+| neu | 0.396 | 0.684 | 0.502 | 117 |
+| pos | 0.948 | 0.757 | 0.842 | 239 |
 
-### Star prediction from the review text
+**polarity (tweets, Hindi), n=600**
 
-How close the star rating predicted from the words is to the rating the customer gave.
+| Metric | Weighted average | Stacker |
+|---|---|---|
+| Accuracy | 0.722 | 0.717 |
+| Balanced accuracy | 0.668 | 0.721 |
+| Macro precision | 0.684 | 0.708 |
+| Macro recall | 0.668 | 0.721 |
+| Macro F1 | 0.671 | 0.702 |
+| Weighted F1 | 0.713 | 0.724 |
+| MCC | 0.560 | 0.579 |
+| Cohen kappa | 0.558 | 0.571 |
+| Quadratic kappa | 0.665 | 0.656 |
+| ROC AUC (one vs rest) | 0.876 | 0.890 |
+| Log loss (lower is better) | 0.669 | 0.640 |
+| Brier score (lower is better) | 0.383 | 0.378 |
+| Opposite-polarity errors (lower is better) | 0.092 | 0.077 |
+| Expected calibration error (lower is better) | 0.0959 | 0.0257 |
+| Macro F1, 95% range | 0.629 to 0.713 | 0.666 to 0.736 |
+| Accuracy, 95% range | 0.682 to 0.757 | 0.680 to 0.748 |
 
-| Metric | Value |
-|---|---|
-| Reviews | 1,608 |
-| Mean absolute error (stars) | 1.019 |
-| Root mean squared error | 1.519 |
-| Within half a star | 0.481 |
-| Within one star | 0.704 |
-| Average bias (stars) | -0.075 |
-| Pearson correlation | 0.492 |
-| Spearman correlation | 0.470 |
+Significance: McNemar exact test p = 0.8496 (54 reviews only the stacker got right, 57 only the average). Paired bootstrap on macro F1: +0.031 (95% range -0.007 to +0.071), no clear difference.
+
+| Class | Precision | Recall | F1 | Support |
+|---|---|---|---|---|
+| neg | 0.817 | 0.647 | 0.722 | 241 |
+| neu | 0.492 | 0.744 | 0.592 | 121 |
+| pos | 0.814 | 0.773 | 0.793 | 238 |
+
+### Route group: multi
+
+Gate: applied. beats the weighted average in cross-validation. Validation reviews: 579. Cross-validated macro F1: stacker 0.598, weighted average 0.526.
+
+**polarity (tweets, Hindi), n=576**
+
+| Metric | Weighted average | Stacker |
+|---|---|---|
+| Accuracy | 0.545 | 0.630 |
+| Balanced accuracy | 0.538 | 0.627 |
+| Macro precision | 0.540 | 0.631 |
+| Macro recall | 0.538 | 0.627 |
+| Macro F1 | 0.514 | 0.627 |
+| Weighted F1 | 0.519 | 0.629 |
+| MCC | 0.328 | 0.446 |
+| Cohen kappa | 0.314 | 0.444 |
+| Quadratic kappa | 0.324 | 0.342 |
+| ROC AUC (one vs rest) | 0.723 | 0.811 |
+| Log loss (lower is better) | 0.955 | 0.814 |
+| Brier score (lower is better) | 0.573 | 0.478 |
+| Opposite-polarity errors (lower is better) | 0.111 | 0.170 |
+| Expected calibration error (lower is better) | 0.0557 | 0.0510 |
+| Macro F1, 95% range | 0.474 to 0.549 | 0.586 to 0.661 |
+| Accuracy, 95% range | 0.503 to 0.582 | 0.589 to 0.663 |
+
+Significance: McNemar exact test p = 0.0000 (93 reviews only the stacker got right, 44 only the average). Paired bootstrap on macro F1: +0.113 (95% range +0.074 to +0.155), beats.
+
+| Class | Precision | Recall | F1 | Support |
+|---|---|---|---|---|
+| neg | 0.597 | 0.695 | 0.642 | 200 |
+| neu | 0.712 | 0.679 | 0.695 | 193 |
+| pos | 0.585 | 0.508 | 0.544 | 183 |
+
+## Not yet run
+
+- database not reachable (ConnectionRefusedError); start it and run again for the gold-set and star metrics
